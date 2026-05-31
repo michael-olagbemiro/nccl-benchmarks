@@ -6,11 +6,10 @@ Benchmark data, analysis scripts, and figures from an empirical study of NCCL co
 
 
 
-The full paper and writeup is available at \[michael-olagbemiro.github.io](https://michael-olagbemiro.github.io)
+The full paper and writeup is available at: https://michael-olagbemiro.github.io
 
 
 
-\---
 
 
 
