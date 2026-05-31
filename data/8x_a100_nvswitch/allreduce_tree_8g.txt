@@ -1,0 +1,54 @@
+# nccl-tests version 2.18.3 nccl-headers=23004 nccl-library=23004
+# Collective test starting: all_reduce_perf
+# nThread 1 nGpus 8 minBytes 8 maxBytes 8589934592 step: 2(factor) warmup iters: 1 iters: 20 agg iters: 1 validation: 0 graph: 0 unalign: 0
+#
+# Using devices
+#  Rank  0 Group  0 Pid   4807 on 9dd158d6a0b4 device  0 [0000:07:00] NVIDIA A100-SXM4-80GB
+#  Rank  1 Group  0 Pid   4807 on 9dd158d6a0b4 device  1 [0000:0a:00] NVIDIA A100-SXM4-80GB
+#  Rank  2 Group  0 Pid   4807 on 9dd158d6a0b4 device  2 [0000:45:00] NVIDIA A100-SXM4-80GB
+#  Rank  3 Group  0 Pid   4807 on 9dd158d6a0b4 device  3 [0000:4b:00] NVIDIA A100-SXM4-80GB
+#  Rank  4 Group  0 Pid   4807 on 9dd158d6a0b4 device  4 [0000:84:00] NVIDIA A100-SXM4-80GB
+#  Rank  5 Group  0 Pid   4807 on 9dd158d6a0b4 device  5 [0000:8a:00] NVIDIA A100-SXM4-80GB
+#  Rank  6 Group  0 Pid   4807 on 9dd158d6a0b4 device  6 [0000:c0:00] NVIDIA A100-SXM4-80GB
+#  Rank  7 Group  0 Pid   4807 on 9dd158d6a0b4 device  7 [0000:c3:00] NVIDIA A100-SXM4-80GB
+#
+#                                                              out-of-place                       in-place          
+#       size         count      type   redop    root     time   algbw   busbw  #wrong     time   algbw   busbw  #wrong 
+#        (B)    (elements)                               (us)  (GB/s)  (GB/s)             (us)  (GB/s)  (GB/s)         
+           8             2     float     sum      -1    47.65    0.00    0.00    N/A    47.22    0.00    0.00    N/A
+          16             4     float     sum      -1    47.61    0.00    0.00    N/A    47.14    0.00    0.00    N/A
+          32             8     float     sum      -1    47.09    0.00    0.00    N/A    47.78    0.00    0.00    N/A
+          64            16     float     sum      -1    47.95    0.00    0.00    N/A    47.76    0.00    0.00    N/A
+         128            32     float     sum      -1    47.18    0.00    0.00    N/A    49.37    0.00    0.00    N/A
+         256            64     float     sum      -1    47.34    0.01    0.01    N/A    47.64    0.01    0.01    N/A
+         512           128     float     sum      -1    53.34    0.01    0.02    N/A    48.00    0.01    0.02    N/A
+        1024           256     float     sum      -1    47.63    0.02    0.04    N/A    47.44    0.02    0.04    N/A
+        2048           512     float     sum      -1    48.98    0.04    0.07    N/A    47.66    0.04    0.08    N/A
+        4096          1024     float     sum      -1    49.34    0.08    0.15    N/A    49.06    0.08    0.15    N/A
+        8192          2048     float     sum      -1    50.28    0.16    0.29    N/A    49.95    0.16    0.29    N/A
+       16384          4096     float     sum      -1    51.87    0.32    0.55    N/A    52.57    0.31    0.55    N/A
+       32768          8192     float     sum      -1    54.68    0.60    1.05    N/A    54.41    0.60    1.05    N/A
+       65536         16384     float     sum      -1    59.65    1.10    1.92    N/A    60.25    1.09    1.90    N/A
+      131072         32768     float     sum      -1    59.69    2.20    3.84    N/A    59.07    2.22    3.88    N/A
+      262144         65536     float     sum      -1    60.33    4.35    7.60    N/A    59.72    4.39    7.68    N/A
+      524288        131072     float     sum      -1    58.95    8.89   15.56    N/A    59.78    8.77   15.35    N/A
+     1048576        262144     float     sum      -1    69.36   15.12   26.46    N/A    64.82   16.18   28.31    N/A
+     2097152        524288     float     sum      -1    94.23   22.26   38.95    N/A    87.34   24.01   42.02    N/A
+     4194304       1048576     float     sum      -1   113.87   36.84   64.46    N/A   115.34   36.36   63.64    N/A
+     8388608       2097152     float     sum      -1   166.05   50.52   88.41    N/A   163.01   51.46   90.06    N/A
+    16777216       4194304     float     sum      -1   270.07   62.12  108.71    N/A   268.32   62.53  109.42    N/A
+    33554432       8388608     float     sum      -1   477.60   70.26  122.95    N/A   480.27   69.87  122.27    N/A
+    67108864      16777216     float     sum      -1  1303.23   51.49   90.12    N/A  1307.04   51.34   89.85    N/A
+   134217728      33554432     float     sum      -1  1915.77   70.06  122.60    N/A  1915.45   70.07  122.62    N/A
+   268435456      67108864     float     sum      -1  3157.55   85.01  148.77    N/A  3163.26   84.86  148.51    N/A
+   536870912     134217728     float     sum      -1  5680.05   94.52  165.41    N/A  5675.42   94.60  165.54    N/A
+  1073741824     268435456     float     sum      -1  10667.2  100.66  176.15    N/A  10708.7  100.27  175.47    N/A
+  2147483648     536870912     float     sum      -1  20773.2  103.38  180.91    N/A  20714.9  103.67  181.42    N/A
+  4294967296    1073741824     float     sum      -1  40867.9  105.09  183.91    N/A  40844.3  105.15  184.02    N/A
+  8589934592    2147483648     float     sum      -1  81914.7  104.86  183.51    N/A  82045.5  104.70  183.22    N/A
+# Out of bounds values : 0 OK
+# Avg bus bandwidth    : 55.9646 
+#
+# Collective test concluded: all_reduce_perf
+#
+
